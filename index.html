@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PUP Online Assessment System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ▌PAGE: HOME -->
+<div class="page active" id="page-home">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span>Republic of the Philippines</span>
+      <span class="u-sep">|</span>
+      <span>Sta. Mesa, Manila 1008</span>
+      <span class="u-sep">|</span>
+      <span>AY 2024–2025, Second Semester</span>
+    </div>
+  </div>
+
+  <!-- MAIN INSTITUTIONAL HEADER (white bg) -->
+  <header class="inst-header">
+    <div class="inst-header-inner">
+
+      <div class="seal-wrap">
+        <img
+          src="pup-logo.png"
+          alt="PUP Official Seal"
+          class="pup-seal-img"
+          onerror="this.style.display='none'; document.getElementById('seal-fallback').style.display='flex';"
+        />
+        <div id="seal-fallback" class="seal-fallback" style="display:none;">
+          <svg class="pup-seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="PUP Official Seal">
+            <defs>
+              <radialGradient id="sealGrad" cx="50%" cy="40%" r="55%">
+                <stop offset="0%" stop-color="#9c2235"/>
+                <stop offset="100%" stop-color="#5a0e1a"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="48" fill="url(#sealGrad)" stroke="#c9930a" stroke-width="2.5"/>
+            <circle cx="50" cy="50" r="43" fill="none" stroke="#c9930a" stroke-width=".6" stroke-dasharray="2 2"/>
+            <text x="50" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="4.8" fill="#f5d76e" font-weight="700" letter-spacing="1.5">POLYTECHNIC UNIVERSITY</text>
+            <text x="50" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="4.8" fill="#f5d76e" font-weight="700" letter-spacing="1.5">OF THE PHILIPPINES</text>
+            <rect x="47.5" y="46" width="5" height="18" rx="1" fill="#c9930a"/>
+            <ellipse cx="50" cy="37" rx="5.5" ry="9" fill="#f5d76e"/>
+            <ellipse cx="50" cy="40" rx="3" ry="5.5" fill="rgba(255,255,200,.8)"/>
+            <rect x="34" y="65" width="32" height="13" rx="2" fill="#c9930a"/>
+            <text x="50" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="4.5" fill="#c9930a" letter-spacing="1.5">EST. 1904</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="inst-text">
+        <div class="inst-republic">Republic of the Philippines</div>
+        <div class="inst-univ">Polytechnic University of the Philippines</div>
+        <div class="inst-tagline">Mula Sa'yo, Para sa Bayan</div>
+        <div class="inst-sub">Online Assessment System</div>
+      </div>
+
+      <div class="header-right">
+        <div class="header-badge">
+          <div class="hb-label">Academic Year</div>
+          <div class="hb-value">2024–2025</div>
+          <div class="hb-sep"></div>
+          <div class="hb-label">Semester</div>
+          <div class="hb-value">Second</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Gold accent bar -->
+    <div class="header-gold-bar"></div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <span class="nav-link nav-active" data-target="page-home">&#8962;&ensp;Assessment Home</span>
+        <span class="nav-link" data-target="page-modules">Course Modules</span>
+        <span class="nav-link" data-target="page-gradebook">Grade Book</span>
+        <span class="nav-link" data-target="page-profile">Student Profile</span>
+        <span class="nav-link" data-target="page-help">Help &amp; FAQ</span>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- STUDENT INFO STRIP -->
+      <div class="student-strip">
+    <div class="student-strip-inner">
+      <div class="strip-item">
+        <span class="strip-label">Student</span>
+        <span class="strip-val" id="student-strip-name">Student</span>
+      </div>
+      <div class="strip-div"></div>
+      <div class="strip-item">
+        <span class="strip-label">Program</span>
+        <span class="strip-val" id="student-strip-program">Bachelor of Science in Computer Engineering</span>
+      </div>
+      <div class="strip-div"></div>
+      <div class="strip-item">
+        <span class="strip-label">Campus</span>
+        <span class="strip-val" id="student-strip-campus">PUP — College of Engineering and Architecture</span>
+      </div>
+      <div class="strip-div"></div>
+      <div class="strip-item">
+        <span class="strip-label">Instructor</span>
+<span class="strip-val" id="student-strip-instructor">Multiple Instructor</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="home-main">
+
+    <!-- SESSION WIDGET (shown only when logged in) -->
+    <div class="session-widget" id="session-widget" aria-live="polite">
+      <div class="session-left">
+        <span class="session-dot" aria-hidden="true"></span>
+        <span id="session-text">Session: Active</span>
+      </div>
+      <button class="session-logout" id="btn-logout" type="button">Logout</button>
+    </div>
+
+
+    <!-- HERO -->
+    <div class="hero-section">
+      <div class="hero-bg-img" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-text-col">
+        <div class="hero-eyebrow">
+          <div class="eyebrow-pill">BSCPE</div>
+        </div>
+        <h1 class="hero-title">Subject Assessment<br/><em>Quiz Master</em></h1>
+        <p class="hero-desc">Select subjects, configure your parameters, and begin your examination. A detailed score report and answer review will be generated upon completion.</p>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="hstat-n" id="bstat-subjects">7</div>
+            <div class="hstat-l">Subjects</div>
+          </div>
+          <div class="hstat-line"></div>
+          <div class="hstat">
+            <div class="hstat-n">70</div>
+            <div class="hstat-l">Total Questions</div>
+          </div>
+          <div class="hstat-line"></div>
+          <div class="hstat">
+            <div class="hstat-n">10</div>
+            <div class="hstat-l">Max per Subject</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-id-card">
+        <div class="sic-header">
+          <div class="sic-logo-wrap">
+            <img src="pup-logo.png" alt="PUP" class="sic-logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <svg style="display:none;width:36px;height:36px;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="48" fill="#7b1828" stroke="#c9930a" stroke-width="3"/>
+              <text x="50" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#c9930a" font-weight="700">P</text>
+            </svg>
+          </div>
+          <div class="sic-header-text">
+            <div class="sic-institution">Polytechnic University of the Philippines</div>
+            <div class="sic-type">Student Assessment Card</div>
+          </div>
+        </div>
+        <div class="sic-avatar-row">
+          <div class="sic-avatar">G</div>
+          <div>
+      <div class="sic-name" id="sic-name">Student</div>
+      <div class="sic-prog" id="sic-prog">BS Computer Engineering</div>
+          </div>
+        </div>
+        <div class="sic-divider"></div>
+        <div class="sic-fields">
+<div class="sic-field"><span>Student ID</span><strong id="sic-student-id">Pending</strong></div>
+          <div class="sic-field"><span>Courses Enrolled</span><strong>7</strong></div>
+          <div class="sic-field"><span>Academic Year</span><strong>2025–2026</strong></div>
+          <div class="sic-field"><span>Semester</span><strong>Second</strong></div>
+<strong>Multiple Instructors</strong>
+        </div>
+        <div class="sic-status"><span class="status-dot"></span>Session Active</div>
+      </div>
+    </div>
+
+    <!-- SECTION I: SUBJECTS -->
+    <section class="form-section" id="sec-subjects">
+      <div class="section-label">
+        <div class="section-num">I</div>
+        <div class="section-head-text">
+          <h2>Select Subjects for Assessment</h2>
+          <p>Choose one or more subjects. Questions are randomly drawn from each selected subject's question bank.</p>
+        </div>
+        <div class="section-actions">
+          <button class="ghost-btn" id="btn-select-all">Select All</button>
+          <button class="ghost-btn" id="btn-clear-all">Clear All</button>
+        </div>
+      </div>
+      <div class="subjects-grid" id="subjects-grid"></div>
+      <div class="selection-bar" id="selected-count">
+        <span class="sel-icon">📋</span>
+        <span id="sel-text">No subjects selected. Please choose at least one to proceed.</span>
+      </div>
+    </section>
+
+    <!-- SECTION II: PARAMETERS -->
+    <section class="form-section" id="sec-params">
+      <div class="section-label">
+        <div class="section-num">II</div>
+        <div class="section-head-text">
+          <h2>Configure Examination Parameters</h2>
+          <p>Adjust timer and question count to match your study goals.</p>
+        </div>
+      </div>
+      <div class="params-grid">
+        <div class="param-card">
+          <div class="param-icon">⏱</div>
+          <div class="param-content">
+            <div class="param-name">Time per Question</div>
+            <div class="param-desc">Auto-locks when timer reaches zero. No answer is recorded for timed-out items.</div>
+            <div class="param-slider-wrap">
+              <input type="range" min="15" max="120" step="15" value="30" id="timer-range" class="pup-range"/>
+              <div class="range-row">
+                <span>15s</span>
+                <strong id="timer-label">30 seconds</strong>
+                <span>120s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="param-card">
+          <div class="param-icon">📝</div>
+          <div class="param-content">
+            <div class="param-name">Questions per Subject</div>
+            <div class="param-desc">Number of items drawn randomly from each selected subject's question bank.</div>
+            <div class="param-slider-wrap">
+              <input type="range" min="3" max="10" step="1" value="5" id="qcount-range" class="pup-range"/>
+              <div class="range-row">
+                <span>3</span>
+                <strong id="qcount-label">5 questions</strong>
+                <span>10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="param-card">
+          <div class="param-icon">🔀</div>
+          <div class="param-content">
+            <div class="param-name">Shuffle Options</div>
+            <div class="param-desc">Improve exam integrity by randomizing question order and/or answer choices.</div>
+            <div class="shuffle-options">
+              <label class="shuffle-opt">
+                <input type="checkbox" id="shuffle-questions" checked />
+                <span>Shuffle questions</span>
+              </label>
+              <label class="shuffle-opt">
+                <input type="checkbox" id="shuffle-choices" />
+                <span>Shuffle answer choices</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION III: CTA -->
+    <section class="form-section cta-section">
+      <div class="section-label">
+        <div class="section-num">III</div>
+        <div class="section-head-text">
+          <h2>Academic Integrity Declaration</h2>
+          <p>Read and affirm before proceeding to the examination.</p>
+        </div>
+      </div>
+      <div class="integrity-box">
+        <div class="integrity-icon">⚖️</div>
+        <div class="integrity-body">
+          <strong>Academic Integrity Pledge</strong>
+          <p>By clicking <em>Begin Assessment</em>, I, <strong><span id="integrity-student-name">Student</span></strong>, hereby affirm that I am answering this examination independently, without unauthorized assistance, and in full compliance with the <strong>Academic Integrity Policy</strong> of the Polytechnic University of the Philippines. I understand that any violation may result in disciplinary action.</p>
+        </div>
+      </div>
+      <div class="cta-row">
+        <div class="cta-summary" id="cta-summary">Configure your assessment above before proceeding.</div>
+        <button class="pup-btn pup-btn-lg" id="btn-start">
+          Begin Assessment <span class="btn-arrow">→</span>
+        </button>
+      </div>
+      <div class="home-error" id="home-error">⚠ Please select at least one subject before proceeding.</div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="pup-logo.png" alt="PUP" class="footer-logo"
+          onerror="this.style.display='none'; document.getElementById('footer-seal-svg').style.display='block';">
+        <svg id="footer-seal-svg" style="display:none;width:32px;height:32px;opacity:.5;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="#7b1828" stroke="#c9930a" stroke-width="2"/>
+          <text x="50" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#c9930a" font-weight="700">PUP</text>
+        </svg>
+        <div>
+          <div class="footer-name">Polytechnic University of the Philippines</div>
+          <div class="footer-sub">Online Assessment System · AY 2024–2025</div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div>&copy; 2025 PUP. For academic use only.</div>
+        <div>Sta. Mesa, Manila, Philippines 1008</div>
+        <div>CMPE 364 · <span id="home-footer-instructor">Instructor</span> · <span id="home-footer-student">Student</span></div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ▌PAGE: TAKE QUIZ -->
+<div class="page" id="page-take">
+
+  <nav class="quiz-nav">
+    <div class="quiz-nav-inner">
+      <div class="qnav-brand">
+        <div class="qnav-logo-wrap">
+          <img src="pup-logo.png" alt="PUP" class="qnav-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="34" height="34" style="display:none;">
+            <circle cx="50" cy="50" r="48" fill="#7b1828" stroke="#c9930a" stroke-width="3"/>
+            <text x="50" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#c9930a" font-weight="700">P</text>
+          </svg>
+        </div>
+        <div class="qnav-label">
+          <span class="qnav-title" id="take-quiz-title">Assessment</span>
+          <span class="qnav-sub">PUP Online Assessment System</span>
+        </div>
+      </div>
+      <div class="qnav-progress">
+        <div class="qprog-meta">
+          <span id="prog-subj-tag" class="prog-subj-tag"></span>
+          <span class="qprog-lbl" id="prog-lbl">1 / 1</span>
+        </div>
+        <div class="qprog-bar-wrap">
+          <div class="qprog-bar"><div class="qprog-fill" id="prog-fill"></div></div>
+        </div>
+      </div>
+      <div class="qnav-right">
+        <div class="timer-block" id="timer-wrap">
+          <svg class="t-ring" viewBox="0 0 56 56">
+            <circle class="t-ring-bg" cx="28" cy="28" r="24"/>
+            <circle class="t-ring-fg" cx="28" cy="28" r="24" id="timer-ring-fg"/>
+          </svg>
+          <div class="t-inner">
+            <span class="t-num" id="timer-badge">30</span>
+            <span class="t-unit">sec</span>
+          </div>
+        </div>
+        <button class="exit-btn" id="btn-back-home">✕ Exit</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="take-body">
+    <div class="take-card" id="take-card"></div>
+    <div class="take-nav">
+      <button class="nav-btn nav-btn-ghost" id="btn-prev" disabled>← Previous</button>
+      <div class="take-dots" id="take-dots"></div>
+      <button class="pup-btn" id="btn-next" disabled>Next →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ▌PAGE: RESULTS -->
+<div class="page" id="page-results">
+
+  <nav class="quiz-nav">
+    <div class="quiz-nav-inner">
+      <div class="qnav-brand">
+        <div class="qnav-logo-wrap">
+          <img src="pup-logo.png" alt="PUP" class="qnav-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="34" height="34" style="display:none;">
+            <circle cx="50" cy="50" r="48" fill="#7b1828" stroke="#c9930a" stroke-width="3"/>
+            <text x="50" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#c9930a" font-weight="700">P</text>
+          </svg>
+        </div>
+        <div class="qnav-label">
+          <span class="qnav-title">Assessment Results</span>
+          <span class="qnav-sub">PUP Online Assessment System</span>
+        </div>
+      </div>
+      <div class="qnav-right" style="gap:.6rem">
+        <button class="nav-btn nav-btn-ghost-white" id="btn-retake">↻ Retake</button>
+        <button class="pup-btn" id="btn-home">New Assessment</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="results-body">
+
+    <div class="result-official-card">
+      <div class="badge-row" id="badge-row" aria-label="Achievement badges"></div>
+      <div class="roc-watermark" aria-hidden="true">PUP</div>
+      <div class="roc-header">
+        <div class="roc-header-left">
+          <img src="pup-logo.png" alt="PUP Seal" class="roc-seal-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="48" height="48" style="display:none;opacity:.8;">
+            <circle cx="50" cy="50" r="48" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+            <text x="50" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="white" font-weight="700">PUP</text>
+          </svg>
+          <div>
+            <div class="roc-tag">OFFICIAL RESULT OF ASSESSMENT</div>
+            <div class="roc-subtitle">Polytechnic University of the Philippines — Online Assessment System</div>
+          </div>
+        </div>
+        <div class="roc-timestamp" id="roc-timestamp"></div>
+      </div>
+      <div class="roc-body">
+        <div class="roc-score-col">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c9930a"/>
+                  <stop offset="100%" stop-color="#f5d76e"/>
+                </linearGradient>
+              </defs>
+              <circle class="sr-bg" cx="100" cy="100" r="85"/>
+              <circle class="sr-fg" cx="100" cy="100" r="85" id="ring-fg"/>
+            </svg>
+            <div class="sr-inner">
+              <div class="sr-score" id="ring-score">0</div>
+              <div class="sr-of" id="ring-of">/0</div>
+              <div class="sr-pct" id="ring-pct">0%</div>
+            </div>
+          </div>
+          <div class="sr-label">Total Score</div>
+          <div class="sr-grade" id="sr-grade"></div>
+        </div>
+        <div class="roc-info-col">
+          <h2 class="roc-title" id="res-title">Assessment Results</h2>
+          <p class="roc-verdict" id="res-verdict"></p>
+          <div class="res-chips" id="res-chips"></div>
+          <div class="roc-meta">
+            <div class="roc-meta-row"><span>Student</span><strong id="res-student-name">Student</strong></div>
+            <div class="roc-meta-row"><span>Program</span><strong id="res-program">BSCPE</strong></div>
+            <div class="roc-meta-row"><span>Instructor</span><strong id="res-instructor">Instructor</strong></div>
+            <div class="roc-meta-row"><span>Subject(s)</span><strong id="res-subject-name">—</strong></div>
+            <div class="roc-meta-row"><span>Academic Year</span><strong>2024–2025, 2nd Semester</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="results-section">
+      <div class="rs-head">
+        <h3 class="rs-title">Performance by Subject</h3>
+        <div class="rs-rule"></div>
+      </div>
+      <div class="breakdown-grid" id="breakdown-grid"></div>
+    </div>
+
+    <!-- ANALYTICS DASHBOARD -->
+    <div class="results-section" id="analytics-section">
+      <div class="rs-head">
+        <h3 class="rs-title">Analytics Dashboard (Data-driven)</h3>
+        <div class="rs-rule"></div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <div class="analytics-card-title">📈 Average score history</div>
+          <canvas id="chart-history" class="analytics-canvas" height="160"></canvas>
+          <div class="analytics-card-sub">Last attempts (stored locally in your browser)</div>
+        </div>
+
+        <div class="analytics-card">
+          <div class="analytics-card-title">📊 Bar graph per subject</div>
+          <canvas id="chart-by-subject" class="analytics-canvas" height="160"></canvas>
+          <div class="analytics-card-sub">Current attempt subject percent</div>
+        </div>
+
+        <div class="analytics-card">
+          <div class="analytics-card-title">🕒 Time spent per question</div>
+          <canvas id="chart-time-per-question" class="analytics-canvas" height="160"></canvas>
+          <div class="analytics-card-sub">Seconds spent until answer/timeout</div>
+        </div>
+
+        <div class="analytics-card analytics-weakest">
+          <div class="analytics-card-title">📉 Weakest subject indicator</div>
+          <div id="weakest-subject" class="weakest-body">—</div>
+          <div class="analytics-card-sub">Based on lowest subject percent (current attempt)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-section">
+      <div class="rs-head">
+        <h3 class="rs-title">Detailed Answer Review</h3>
+        <div class="rs-rule"></div>
+      </div>
+      <div class="review-list" id="review-list"></div>
+    </div>
+
+    <div class="result-official-footer">
+      <div class="rof-seal-row">
+        <img src="pup-logo.png" alt="PUP" style="width:40px;height:40px;object-fit:contain;opacity:.25;"
+          onerror="this.style.display='none';">
+      </div>
+      <div>Polytechnic University of the Philippines &bull; Online Assessment System &bull; AY 2024–2025</div>
+      <div><span id="result-footer-student">Student</span> &bull; BSCPE &bull; CMPE 364 &bull; Instructor: <span id="result-footer-instructor">Instructor</span></div>
+      <div class="rof-note">This result is computer-generated by the PUP Online Assessment System and is for academic review purposes only. Not an official transcript.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ▌PAGE: COURSE MODULES -->
+<div class="page" id="page-modules">
+  <nav class="quiz-nav">
+    <div class="quiz-nav-inner">
+      <div class="qnav-brand">
+        <div class="qnav-logo-wrap">
+          <img src="pup-logo.png" alt="PUP" class="qnav-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="34" height="34" style="display:none;">
+            <circle cx="50" cy="50" r="48" fill="#7b1828" stroke="#c9930a" stroke-width="3"/>
+            <text x="50" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#c9930a" font-weight="700">P</text>
+          </svg>
+        </div>
+        <div class="qnav-label">
+          <span class="qnav-title">Course Modules</span>
+          <span class="qnav-sub">PUP Online Assessment System</span>
+        </div>
+      </div>
+      <div class="qnav-right">
+        <button class="pup-btn" id="btn-modules-home">← Back to Home</button>
+      </div>
+    </div>
+  </nav>
+  <div class="inner-page-body">
+    <div class="inner-page-header">
+      <h2 class="inner-page-title">Course Modules</h2>
+      <p class="inner-page-sub">Your enrolled subjects for AY 2024–2025, Second Semester.</p>
+    </div>
+    <div class="modules-grid" id="modules-grid"></div>
+  </div>
+</div>
+
+<!-- ▌PAGE: GRADE BOOK -->
+<div class="page" id="page-gradebook">
+  <nav class="quiz-nav">
+    <div class="quiz-nav-inner">
+      <div class="qnav-brand">
+        <div class="qnav-logo-wrap">
+          <img src="pup-logo.png" alt="PUP" class="qnav-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="34" height="34" style="display:none;">
+            <circle cx="50" cy="50" r="48" fill="#7b1828" stroke="#c9930a" stroke-width="3"/>
+            <text x="50" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#c9930a" font-weight="700">P</text>
+          </svg>
+        </div>
+        <div class="qnav-label">
+          <span class="qnav-title">Grade Book</span>
+          <span class="qnav-sub">PUP Online Assessment System</span>
+        </div>
+      </div>
+      <div class="qnav-right" style="gap:.6rem">
+        <button class="nav-btn nav-btn-ghost-white" id="btn-gradebook-clear">🗑 Clear History</button>
+        <button class="pup-btn" id="btn-gradebook-home">← Back to Home</button>
+      </div>
+    </div>
+  </nav>
+  <div class="inner-page-body">
+    <div class="inner-page-header">
+      <h2 class="inner-page-title">Grade Book</h2>
+      <p class="inner-page-sub">Your full assessment attempt history, stored locally in this browser.</p>
+    </div>
+    <div id="gradebook-summary" class="gradebook-summary"></div>
+    <div id="gradebook-list" class="gradebook-list"></div>
+  </div>
+</div>
+
+<!-- ▌PAGE: STUDENT PROFILE -->
+<div class="page" id="page-profile">
+  <nav class="quiz-nav">
+    <div class="quiz-nav-inner">
+      <div class="qnav-brand">
+        <div class="qnav-logo-wrap">
+          <img src="pup-logo.png" alt="PUP" class="qnav-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="34" height="34" style="display:none;">
+            <circle cx="50" cy="50" r="48" fill="#7b1828" stroke="#c9930a" stroke-width="3"/>
+            <text x="50" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#c9930a" font-weight="700">P</text>
+          </svg>
+        </div>
+        <div class="qnav-label">
+          <span class="qnav-title">Student Profile</span>
+          <span class="qnav-sub">PUP Online Assessment System</span>
+        </div>
+      </div>
+      <div class="qnav-right">
+        <button class="pup-btn" id="btn-profile-home">← Back to Home</button>
+      </div>
+    </div>
+  </nav>
+  <div class="inner-page-body">
+    <div class="inner-page-header">
+      <h2 class="inner-page-title">Student Profile</h2>
+      <p class="inner-page-sub">Your academic information for this session.</p>
+    </div>
+    <div class="profile-grid" id="profile-grid"></div>
+  </div>
+</div>
+
+<!-- ▌PAGE: HELP & FAQ -->
+<div class="page" id="page-help">
+  <nav class="quiz-nav">
+    <div class="quiz-nav-inner">
+      <div class="qnav-brand">
+        <div class="qnav-logo-wrap">
+          <img src="pup-logo.png" alt="PUP" class="qnav-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="34" height="34" style="display:none;">
+            <circle cx="50" cy="50" r="48" fill="#7b1828" stroke="#c9930a" stroke-width="3"/>
+            <text x="50" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#c9930a" font-weight="700">P</text>
+          </svg>
+        </div>
+        <div class="qnav-label">
+          <span class="qnav-title">Help &amp; FAQ</span>
+          <span class="qnav-sub">PUP Online Assessment System</span>
+        </div>
+      </div>
+      <div class="qnav-right">
+        <button class="pup-btn" id="btn-help-home">← Back to Home</button>
+      </div>
+    </div>
+  </nav>
+  <div class="inner-page-body">
+    <div class="inner-page-header">
+      <h2 class="inner-page-title">Help &amp; FAQ</h2>
+      <p class="inner-page-sub">Answers to common questions about the assessment system.</p>
+    </div>
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+</div>
+
+<!-- ▌PAGE: ADMIN (INSTRUCTOR MODE) -->
+<div class="page" id="page-admin">
+  <nav class="quiz-nav">
+    <div class="quiz-nav-inner">
+      <div class="qnav-brand">
+        <div class="qnav-logo-wrap">
+          <img src="pup-logo.png" alt="PUP" class="qnav-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="34" height="34" style="display:none;">
+            <circle cx="50" cy="50" r="48" fill="#7b1828" stroke="#c9930a" stroke-width="3"/>
+            <text x="50" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#c9930a" font-weight="700">P</text>
+          </svg>
+        </div>
+        <div class="qnav-label">
+          <span class="qnav-title">Instructor Panel</span>
+          <span class="qnav-sub">PUP Online Assessment System</span>
+        </div>
+      </div>
+      <div class="qnav-right">
+        <button class="pup-btn" id="btn-admin-logout">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="results-body">
+    <div class="result-official-card" style="margin-bottom:2rem;">
+      <div class="roc-body" style="padding:2rem 2.5rem;">
+        <div class="roc-info-col" style="flex:1;">
+          <h2 class="roc-title" style="margin-bottom:.35rem;">Instructor / Admin Panel</h2>
+          <p class="roc-verdict" style="margin-bottom:.75rem;">View student attempt history stored in this browser.</p>
+          <div class="home-error" id="admin-error" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-section" style="margin-bottom:0;">
+      <div class="rs-head">
+        <h3 class="rs-title">Student Attempts</h3>
+        <div class="rs-rule"></div>
+      </div>
+      <div id="admin-attempts-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="quiz.js"></script>
+<script>
+
+
+  // Session guard + UI init
+  (function initSession(){
+    const loggedIn = localStorage.getItem('studentLoggedIn');
+    if (!loggedIn) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const displayName = localStorage.getItem('studentDisplayName') || 'Student';
+    const textEl = document.getElementById('session-text');
+    if (textEl) textEl.textContent = `Welcome, ${displayName} — Session Active`;
+
+    const widget = document.getElementById('session-widget');
+    if (widget) widget.style.display = 'flex';
+
+    const logoutBtn = document.getElementById('btn-logout');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('studentLoggedIn');
+        localStorage.removeItem('studentDisplayName');
+        localStorage.removeItem('studentLoginAt');
+        window.location.href = 'login.html';
+      });
+    }
+  })();
+  // Populate student identity across the home page / integrity pledge / footer
+  (function fillStudentIdentity(){
+    const displayName = localStorage.getItem('studentDisplayName') || 'Student';
+
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+
+    // Home strip
+    setText('student-strip-name', displayName);
+    // For demo purposes, keep existing default program/campus/instructor texts unless stored by login.
+    const program = localStorage.getItem('studentProgram') || 'Bachelor of Science in Computer Engineering';
+    const campus = localStorage.getItem('studentCampus') || 'PUP — College of Engineering and Architecture';
+    const instructor = localStorage.getItem('studentInstructor') || 'Multiple Instructors';
+    setText('student-strip-program', program);
+    setText('student-strip-campus', campus);
+    setText('student-strip-instructor', instructor);
+    const studentId = localStorage.getItem('studentId') || 'Pending';
+    setText('sic-student-id', studentId);
+
+
+    // Student ID card
+    setText('sic-name', displayName);
+    setText('sic-prog', program.replace(/^Bachelor of Science in /, '').replace(/\(.*\)/g, '').trim());
+
+    // Integrity pledge
+    setText('integrity-student-name', displayName);
+
+    // Home footer
+    setText('home-footer-instructor', instructor);
+    setText('home-footer-student', displayName);
+
+    // Results footer on results page (shown after quiz)
+    setText('result-footer-student', displayName);
+    setText('result-footer-instructor', instructor);
+
+
+    // Results meta rows
+    setText('res-student-name', displayName);
+    setText('res-program', (program.includes('Bachelor') ? program.replace(/^Bachelor of Science in /, '') : program));
+    setText('res-instructor', instructor);
+    // Results page meta placeholders in case elements are present
+    setText('home-footer-student', displayName);
+  })();
+</script>
+</body>
+</html>

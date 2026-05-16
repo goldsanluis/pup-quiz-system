@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PUP Student Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="page active" id="page-login">
+    <header class="inst-header">
+      <div class="inst-header-inner"> 
+        <div class="seal-wrap">
+          <img
+            src="pup-logo.png"
+            alt="PUP Official Seal"
+            class="pup-seal-img"
+            onerror="this.style.display='none'; document.getElementById('seal-fallback').style.display='flex';"
+          />
+          <div id="seal-fallback" class="seal-fallback" style="display:none;">
+            <svg class="pup-seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="PUP Official Seal">
+              <defs>
+                <radialGradient id="sealGrad" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#9c2235"/>
+                  <stop offset="100%" stop-color="#5a0e1a"/>
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="48" fill="url(#sealGrad)" stroke="#c9930a" stroke-width="2.5"/>
+              <circle cx="50" cy="50" r="43" fill="none" stroke="#c9930a" stroke-width=".6" stroke-dasharray="2 2"/>
+              <text x="50" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="4.8" fill="#f5d76e" font-weight="700" letter-spacing="1.5">POLYTECHNIC UNIVERSITY</text>
+              <text x="50" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="4.8" fill="#f5d76e" font-weight="700" letter-spacing="1.5">OF THE PHILIPPINES</text>
+              <rect x="47.5" y="46" width="5" height="18" rx="1" fill="#c9930a"/>
+              <ellipse cx="50" cy="37" rx="5.5" ry="9" fill="#f5d76e"/>
+              <ellipse cx="50" cy="40" rx="3" ry="5.5" fill="rgba(255,255,200,.8)"/>
+              <rect x="34" y="65" width="32" height="13" rx="2" fill="#c9930a"/>
+              <text x="50" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="4.5" fill="#c9930a" letter-spacing="1.5">EST. 1904</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="inst-text">
+          <div class="inst-republic">Republic of the Philippines</div>
+          <div class="inst-univ">Polytechnic University of the Philippines</div>
+          <div class="inst-tagline">Mula Sa'yo, Para sa Bayan</div>
+          <div class="inst-sub">Online Assessment System</div>
+        </div>
+
+        <div class="header-right">
+          <div class="header-badge">
+            <div class="hb-label">Academic Year</div>
+            <div class="hb-value">2024–2025</div>
+            <div class="hb-sep"></div>
+            <div class="hb-label">Semester</div>
+            <div class="hb-value">Second</div>
+          </div>
+        </div>
+      </div>
+      <div class="header-gold-bar"></div>
+    </header>
+
+    <main class="login-main">
+      <section class="login-card">
+        <div class="login-title">Student Login</div>
+        <div class="login-sub">Access your assessment portal securely (demo session).</div>
+
+        <form id="login-form" class="login-form" autocomplete="on">
+          <label class="login-label">
+            Student ID / Username
+            <input id="student-id" type="text" required placeholder="e.g., 2025-0001"/>
+          </label>
+
+          <label class="login-label">
+            Password
+            <input id="password" type="password" required placeholder="Enter password"/>
+          </label>
+
+          <div class="login-actions">
+            <button class="pup-btn pup-btn-lg" type="submit">Login</button>
+          </div>
+
+          <div id="login-error" class="login-error" role="alert" style="display:none;"></div>
+
+          <!-- Hidden instructor access trigger (kept subtle by default) -->
+          <div class="login-hint">
+            <div class="login-hint-line">
+              Demo credentials:
+              <span class="login-pill">2024-18478-MN-1</span>
+              <span class="login-pill">pup123</span>
+              <span class="login-pill" id="instructor-shortcut" style="cursor:pointer; user-select:none;" title="">Instructor</span>
+
+            </div>
+          </div>
+
+          <!-- Instructor login (hidden until shortcut triggered) -->
+          <div id="instructor-panel" class="login-hint" style="display:none;">
+            <div class="login-hint-line" style="font-weight:900; color: var(--maroon);">
+              Instructor Mode
+              <span style="opacity:.6; font-weight:700;">(local demo)</span>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:.65rem; margin-top:.7rem;">
+              <label class="login-label" style="margin:0;">
+                Instructor Code
+                <input id="instructor-code" type="password" autocomplete="off" placeholder="Enter instructor code"/>
+              </label>
+
+              <div class="login-actions">
+                <button class="pup-btn" type="button" id="btn-instructor-login">Enter Instructor Mode</button>
+                <button class="ghost-btn" type="button" id="btn-instructor-cancel" style="margin-left:.5rem;">Cancel</button>
+              </div>
+
+              <div id="instructor-error" class="login-error" role="alert" style="display:none;"></div>
+              <div class="login-hint-line" style="opacity:.7; font-size:.75rem;">
+                For demo: use the code: <span class="login-pill">admin</span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <img src="pup-logo.png" alt="PUP" class="footer-logo"
+            onerror="this.style.display='none';">
+          <div>
+            <div class="footer-name">Polytechnic University of the Philippines</div>
+            <div class="footer-sub">Online Assessment System · AY 2024–2025</div>
+          </div>
+        </div>
+        <div class="footer-right">
+          <div>&copy; 2025 PUP. For academic use only.</div>
+          <div>Sta. Mesa, Manila, Philippines 1008</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const DEMO_USER = {
+      username: '2024-18478-MN-1',
+      password: 'pup123',
+      displayName: 'Ghani Regina Gold B. San Luis'
+    };
+
+    const form = document.getElementById('login-form');
+    const errEl = document.getElementById('login-error');
+
+    const instructorShortcut = document.getElementById('instructor-shortcut');
+    const instructorPanel = document.getElementById('instructor-panel');
+    const instructorCode = document.getElementById('instructor-code');
+    const instructorError = document.getElementById('instructor-error');
+
+    if (instructorShortcut) {
+      instructorShortcut.addEventListener('click', () => {
+        if (!instructorPanel) return;
+        instructorPanel.style.display = 'block';
+        instructorError && (instructorError.style.display = 'none');
+        instructorCode && instructorCode.focus();
+      });
+    }
+
+    const instructorCancel = document.getElementById('btn-instructor-cancel');
+    if (instructorCancel && instructorPanel) {
+      instructorCancel.addEventListener('click', () => {
+        instructorPanel.style.display = 'none';
+        instructorError && (instructorError.style.display = 'none');
+        instructorCode && (instructorCode.value = '');
+      });
+    }
+
+    const INSTRUCTOR_DEMO_CODE = 'admin';
+    const instructorLoginBtn = document.getElementById('btn-instructor-login');
+    if (instructorLoginBtn) {
+      instructorLoginBtn.addEventListener('click', () => {
+        const code = (instructorCode && instructorCode.value ? instructorCode.value.trim() : '');
+        if (code !== INSTRUCTOR_DEMO_CODE) {
+          if (instructorError) {
+            instructorError.textContent = 'Invalid instructor code.';
+            instructorError.style.display = 'block';
+          }
+          return;
+        }
+
+        localStorage.setItem('instructorLoggedIn', 'true');
+        // Go to admin panel inside the same app (student login guard is still checked by quiz.js)
+        window.location.href = 'index.html?mode=admin';
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const studentId = document.getElementById('student-id').value.trim();
+      const password = document.getElementById('password').value;
+
+      const ok = (
+        studentId === DEMO_USER.username &&
+        password === DEMO_USER.password
+      );
+
+
+      if (!ok) {
+        errEl.textContent = 'Invalid credentials. Please check your Student ID and password.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      localStorage.setItem('studentLoggedIn', 'true');
+      localStorage.setItem('studentDisplayName', DEMO_USER.displayName);
+      localStorage.setItem('studentLoginAt', String(Date.now()));
+      localStorage.setItem('studentId', '2024-18478-MN-1');
+
+      window.location.href = 'index.html';
+    });
+
+  </script>
+</body>
+</html>
+
